@@ -1,267 +1,92 @@
-# Animation Builder V3 – Experimental Animation Studio
+# Animation Builder V5 — Film Studio
 
-A standalone HTML, CSS, and JavaScript animation studio for building animated scenes directly in the browser. It supports draggable shapes, text, emojis, images, keyframes, motion presets, drawing tools, particles, exports, local saves, and timeline playback.
+Create 2D animations in your browser, combine scenes into a film and export the result as a WebM video or animated PNG. The editor, artwork and example scenes are built into [index.html](./index.html). You can work offline with embedded assets.
 
-## Features
+## Try the seven-second film
 
-### Shape Builder
+1. Open [index.html](./index.html) on GitHub, choose **Download raw file**, then open the downloaded file in a desktop browser. No installation, build step or server is required.
+2. Under **Create → Scenes**, choose **Two-shot example · Day to night**. This replaces the current project, so export any work you want to keep first.
+3. Select **Play film**. Scrub through the transition from the sunrise balloon flight to the lighthouse at night.
+4. Close the preview and open **Film**. Select the first shot, change **Transition out** from **Dissolve** to **Wipe left**, then play it again.
 
-Create and edit multiple object types:
+Each shot lasts four seconds. The one-second overlap makes the finished film seven seconds long.
 
-- Square
-- Circle
-- Triangle
-- Diamond
-- Star
-- Blob
-- Text
-- Image URL objects
-- Emoji objects
+## Animate your first layer
 
-Each shape can be customised with:
+1. Choose **Create → Starter square** to replace the current shot, or add a shape to the existing scene.
+2. Drag the shape to its starting position and click **Add keyframe**.
+3. Move it across the stage. Under **Edit**, change its rotation, size or colour, then click **Add keyframe** again.
+4. Select **Play active**. Drag the second diamond on the timeline to change when the shape arrives.
 
-- Position
-- Width and height
-- Rotation
-- Scale
-- Fill colour
-- Border colour
-- Border width
-- Opacity
-- Text or emoji content
-- Image URL
-- Flip horizontal / vertical
-- Lock / unlock
-- Hide / show
-- Layer order
+| Playback control | What it shows |
+| --- | --- |
+| **Play active** | The selected layer’s animation |
+| **Preview all** | The visible animated layers in the current scene, using their original timing |
+| **Play film** | The storyboard in sequence, including shot timing, transitions and film camera moves |
 
-## Animation System
+## Editing tools
 
-Animation is built using keyframes. Each keyframe stores the full visual state of the selected shape.
+| Panel | What you can do |
+| --- | --- |
+| **Create** | Add shapes, text, emoji and images. Embed a local image, draw freehand or start with an illustrated scene. |
+| **Edit** | Adjust position, size, rotation, scale, colour, opacity and borders. Align, flip, duplicate, lock, hide and reorder layers. |
+| **Motion** | Draw paths, edit timing curves, reuse movement, stagger tracks and generate keyframes with presets such as Bounce, Orbit and Pulse. |
+| **Film** | Arrange shots by thumbnail, set durations and transitions, and animate the camera towards a focal point. |
+| **Project** | Set the stage size, background, grid, frame rate and playback mode. Save, import and export projects or render finished work. |
 
-Stored keyframe values include:
+### Keyframes and motion
 
-- X and Y position
-- Width and height
-- Rotation
-- Scale
-- Colour
-- Border
-- Opacity
-- Shape type
-- Text
-- Image URL
-- Flip state
-- Speed
-- Easing
+- **Retime a track** by dragging its first diamond to change the layer delay. Drag an interior diamond to retime that pose while keeping the following key fixed. The **Speed** field measures seconds to reach the destination key.
+- **Revise a pose** by selecting its diamond, changing the shape and choosing **Edit keys → Update selected**. To insert a pose between keys, leave at least 0.1 seconds on either side.
+- **Draw a path** under **Motion → Draw motion**. Trace a stroke on the stage, then use **Edit points** to move individual positions. Drawing a new path replaces the selected layer’s keys. Undo restores the previous track.
+- **Control acceleration** under **Motion → Timing curve**. Select a destination key, drag the orange Bézier handles and apply the curve to that key or the whole track. Use **Hold** for an abrupt change at the next key.
+- **Reuse motion** by copying a source track, selecting another unlocked layer and pasting. The target keeps its artwork. You can mirror horizontal travel, scale the distance and duration, or include relative rotation and scale.
 
-Supported easing modes:
+### Storyboard and camera
 
-- Linear
-- Ease In
-- Ease Out
-- Ease In / Out
-- Bounce
+Use **Film → Blank shot** to add a scene, or duplicate a shot and edit the copy. **Earlier** and **Later** change the order. **Append a scene from JSON** adds the file’s active scene to the current film. **Project → Import JSON** opens the entire saved project.
 
-Playback modes:
+A **Film length** of zero uses the scene’s original duration, or two seconds for a still. Set a different length to retime the shot in the film while preserving its editable keyframes.
 
-- Once
-- Loop
-- Ping-pong
+Choose **Cut**, **Dissolve**, **Wipe left**, **Push left** or **Dip to black** on the outgoing shot. Overlap is capped at half the duration of each adjoining shot. Use **Start zoom**, **End zoom** and **Focus X/Y** to direct the film camera. The stage’s camera shake and pulse are preview effects.
 
-## Timeline Tools
+## Save and export
 
-The timeline lets you:
+**Export JSON to keep an editable copy.** Save and autosave use browser storage, which can be cleared or fill up. V5 has separate save slots and reads V3 and V4 project JSON. If an older draft does not appear, export JSON from the previous editor and import it into V5.
 
-- Add keyframes
-- Delete the last keyframe
-- Copy keyframes
-- Paste keyframes
-- Scrub through keyframes
-- Reverse keyframes
-- Reset a timeline
-- Spread one speed value across all keyframes
-- Preview one shape
-- Preview all animated shapes together
+| Format | What you get |
+| --- | --- |
+| JSON | Editable project with layers, keys, drawings, shots and film settings |
+| WebM | Silent VP8 video of the current scene or whole film |
+| Animated PNG | Looping animation with optional transparency |
+| PNG | Still image of the current pose with optional transparency |
+| SVG | Current scene with vector shapes, text, image references and a raster layer for freehand drawing |
+| Sprite sheet | Horizontal strip of 3–16 frames from the current scene |
 
-## Motion Presets
+For the complete sequence, choose **Film → Render film** or set **Project → Render range** to **Whole film**. The first shot sets the output dimensions. Shots with other aspect ratios fit inside that frame. Select the output scale and frame rate, then optionally enable three- or five-sample motion blur.
 
-Built-in motion presets help create animations quickly:
+### Browser and export tips
 
-- Bounce
-- Spin
-- Orbit
-- Pulse
-- Zigzag
-- Entrance
+- **WebM unavailable?** Video export requires WebCodecs with VP8 encoding. Try a current Chromium browser or use animated PNG.
+- **Missing image?** Remote hosts may restrict canvas access. Embed a local PNG, JPEG, WebP or GIF for a portable project.
+- **Render too large?** Lower the output scale or frame rate. APNG supports up to 900 frames and WebM up to 5,400, subject to pixel, memory and file-size limits.
+- **Short tracks finish early?** They hold their final pose. Enable **Stretch each track to fill sprite sheet** to spread each layer’s motion across the full strip.
 
-The Magic Animate button randomly applies a motion preset to the selected shape.
+## Keyboard shortcuts
 
-## Scene Generators
-
-Animation Builder V3 includes quick scene templates:
-
-- Logo Reveal
-- Space Launch
-- Party Pop
-
-These automatically add animated shapes, gradients, emojis, and particles.
-
-## Particle Tools
-
-The Particle Burst tool creates many animated particles around the selected object or stage centre.
-
-You can control the particle count and then edit the generated particles like normal shapes.
-
-## Free Draw Mode
-
-The app includes a drawing layer on top of the stage.
-
-Drawing features:
-
-- Brush mode
-- Eraser mode
-- Brush colour
-- Brush size
-- Clear drawing
-- Drawing saved with project
-- Drawing included in PNG export
-
-## Stage Controls
-
-The stage supports:
-
-- Custom background colour
-- Gradient backgrounds
-- Grid overlay
-- Adjustable grid size
-- Snap to grid
-- Stage size presets
-- Custom width and height
-
-Stage presets include:
-
-- Desktop 960×620
-- HD 1280×720
-- Square 1080×1080
-- Story 720×1280
-- Custom
-
-## Camera and Effects
-
-Preview-only camera tools include:
-
-- Zoom
-- Pan X
-- Pan Y
-- Reset camera
-- Camera pulse
-- Camera shake
-- Vignette overlay
-
-These help preview dramatic scene movement while keeping clean stage exports.
-
-## Export Options
-
-The project can export:
-
-- JSON project file
-- PNG image
-- SVG image
-- Sprite sheet PNG
-
-The JSON export can be imported later to continue editing.
-
-## Saving
-
-Projects can be saved locally in the browser using `localStorage`.
-
-The app supports:
-
-- Manual local save
-- Open saved project
-- Autosave
-- JSON import
-- JSON export
-
-Saved projects stay in the same browser unless cleared by the user.
-
-## Keyboard Shortcuts
+Use **Cmd** in place of **Ctrl** on macOS. Click the stage first when editing a text or number field.
 
 | Shortcut | Action |
-|---|---|
-| Space | Play / pause active animation |
-| Ctrl + S | Save project locally |
-| Ctrl + D | Duplicate selected shape |
-| Delete / Backspace | Delete selected shape |
-| Ctrl + Z | Undo |
-| Ctrl + Y | Redo |
-| Arrow keys | Nudge selected shape |
-| Shift + Arrow keys | Larger nudge |
+| --- | --- |
+| Space | Play or pause from the stage |
+| Ctrl+S | Save locally |
+| Ctrl+D | Duplicate the selected shape |
+| Ctrl+Z / Ctrl+Y | Undo / redo |
+| Arrow keys | Nudge by one pixel |
+| Shift + Arrow keys | Nudge by ten pixels |
+| Delete / Backspace | Remove the selected shape |
+| Escape | Exit path editing or close the film preview |
 
-On Mac, use `Cmd` instead of `Ctrl`.
+## Licence
 
-## How to Use
-
-1. Open the HTML file in a browser.
-2. Add a shape using the shape buttons.
-3. Select the shape on the stage or in the layers panel.
-4. Move and style the shape.
-5. Click **Add Keyframe**.
-6. Change the shape position, size, rotation, colour, or opacity.
-7. Click **Add Keyframe** again.
-8. Click **Play Active** to preview the animation.
-9. Use **Preview All** to play all animated shapes together.
-10. Export as JSON, PNG, SVG, or sprite sheet.
-
-## Recommended Browser
-
-Use a modern desktop browser such as:
-
-- Google Chrome
-- Microsoft Edge
-- Firefox
-- Safari
-
-Chrome or Edge are recommended for the smoothest canvas and export support.
-
-## Notes and Limitations
-
-- Remote image URLs may block PNG export if the image server does not allow canvas access.
-- Local browser saves are stored only on the same device and browser.
-- SVG export includes shapes, text, emoji, and image references, but not the free draw canvas layer.
-- Camera effects are mainly for preview and do not change the exported PNG stage.
-- Very large stages, many particles, or many keyframes may reduce performance on weaker devices.
-
-## File Structure
-
-This project is a single standalone HTML file.
-
-It contains:
-
-- HTML layout
-- CSS styling
-- JavaScript animation logic
-- Timeline system
-- Export tools
-- Local save system
-
-No build tools or external libraries are required.
-
-## Project Status
-
-Animation Builder V3 is an experimental browser-based animation studio focused on fast prototyping, creative motion, and interactive scene building.
-
-It is designed for:
-
-- Simple animations
-- Motion experiments
-- Logo reveals
-- Emoji animations
-- Educational animation demos
-- Sprite sheet generation
-- Quick social-style animated scenes
-
-## License
-
-Use, modify, and improve freely for personal or educational projects.
+[MIT License](./LICENSE) · Copyright © 2026 Kai Piper
